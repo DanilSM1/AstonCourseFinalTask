@@ -1,4 +1,4 @@
 package ru.aston.sorting.collection;
 
-public class CustomArrayList {
+public class CustomArrayList<T> {
 }
