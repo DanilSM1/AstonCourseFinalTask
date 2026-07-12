@@ -1,4 +1,4 @@
-package ru.aston.finalTask.comparators;
+package ru.aston.sorting.comparator;
 
 import ru.aston.sorting.model.Student;
 

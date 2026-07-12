@@ -17,6 +17,9 @@ public class Constants {
 
     public static final double MIN_VOLUME = 0.0;
 
+    public static final String DEFAULT_OUTPUT_FILE_PATH = "output/result.txt";
+    public static final String SECTION_SEPARATOR = "------------------------------";
+
     private Constants() {
     }
 }

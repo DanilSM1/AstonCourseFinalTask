@@ -1,4 +1,4 @@
-package ru.aston.finalTask.comparators;
+package ru.aston.sorting.comparator;
 
 import org.junit.jupiter.api.Test;
 import ru.aston.sorting.model.Barrel;
