@@ -216,7 +216,7 @@ public class DataInputService {
                 System.out.println("Пример: А101, 4.5, RB-12345");
             }
 
-            System.out.print("Введите колличество: ");
+            System.out.print("Введите количество: ");
             String input = scanner.nextLine().trim();
 
             try {

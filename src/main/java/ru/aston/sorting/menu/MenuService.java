@@ -6,6 +6,7 @@ import ru.aston.sorting.input.DataInputService;
 import ru.aston.sorting.model.*;
 import ru.aston.sorting.output.FileOutputService;
 import ru.aston.sorting.strategy.*;
+import ru.aston.sorting.search.MultithreadElementCounter;
 
 import java.lang.reflect.Field;
 import java.util.*;
@@ -50,6 +51,9 @@ public class MenuService {
                     case 6:
                         displayCollection();
                         break;
+                    case 7:
+                        countElementOccurrences();
+                        break;
                     case 0:
                         System.out.println("Выход из приложения...");
                         return;
@@ -75,6 +79,7 @@ public class MenuService {
                 (selectedNumericField != null ? ", поле: " + selectedNumericField : "") + ")");
         System.out.println("5. Сортировать и сохранить в файл");
         System.out.println("6. Показать текущую коллекцию");
+        System.out.println("7. Подсчитать количество вхождений элемента в коллекции");
         System.out.println("0. Выход");
         System.out.println("-".repeat(50));
     }
@@ -170,9 +175,7 @@ public class MenuService {
         }
 
         currentCollection = new CustomArrayList<>();
-        for (Object obj : data) {
-            currentCollection.add(obj);
-        }
+        currentCollection.addAllFromStream(data.stream());
 
         System.out.println("Загружено " + currentCollection.size() + " объектов");
     }
@@ -462,5 +465,33 @@ public class MenuService {
         public String toString() {
             return fieldName + " (" + fieldType + ")";
         }
+    }
+
+    private void countElementOccurrences() {
+        if (currentCollection == null || currentCollection.isEmpty()) {
+            System.out.println("Сначала загрузите данные (2)");
+            return;
+        }
+
+        displayCollection();
+
+        int elementNumber = getIntInput("Введите номер элемента для подсчета: ");
+
+        if (elementNumber < 1 || elementNumber > currentCollection.size()) {
+            System.out.println("Неправильный номер элемента.");
+            return;
+        }
+
+        int threadCount = getIntInput("Введите количество потоков: ");
+
+        if (threadCount <= 0) {
+            System.out.println("Количество потоков должно быть положительным.");
+            return;
+        }
+
+        Object targetElement = currentCollection.get(elementNumber - 1);
+
+        MultithreadElementCounter counter = new MultithreadElementCounter();
+        counter.countAndPrint(currentCollection, targetElement, threadCount);
     }
 }

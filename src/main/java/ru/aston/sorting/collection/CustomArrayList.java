@@ -1,6 +1,7 @@
 package ru.aston.sorting.collection;
 
 import java.util.Arrays;
+import java.util.stream.Stream;
 
 public class CustomArrayList<T> {
     private static final int DEFAULT_CAPACITY = 10;
@@ -15,6 +16,10 @@ public class CustomArrayList<T> {
     public void add(T element) {
         ensureCapacity();
         elements[size++] = element;
+    }
+
+    public void addAllFromStream(Stream<T> stream) {
+        stream.forEach(this::add);
     }
 
     public T get(int index) {
