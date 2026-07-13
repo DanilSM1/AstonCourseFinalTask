@@ -263,9 +263,8 @@ public class MenuService {
         selectedNumericField = numericFields.get(choice - 1).getFieldName();
         System.out.println("✓ Выбрано поле: " + selectedNumericField);
 
-        // Автоматически включаем числовую сортировку
         useNumericSorting = true;
-        System.out.println("✓ Числовая сортировка автоматически включена");
+        System.out.println("Числовая сортировка автоматически включена");
     }
 
     private List<NumericFieldInfo> getNumericFields(Class<?> clazz) {
@@ -344,7 +343,7 @@ public class MenuService {
                 currentCollection.add(obj);
             }
 
-            System.out.println("✓ Сортировка выполнена");
+            System.out.println("Сортировка выполнена");
 
             String title = "Отсортирована " + selectedClass.getSimpleName() + " коллекция";
             if (useNumericSorting) {
@@ -352,7 +351,7 @@ public class MenuService {
             }
             fileOutputService.appendCollection(title, currentCollection);
 
-            System.out.println("✓ Данные сохранены в файл: " +
+            System.out.println("Данные сохранены в файл: " +
                     ru.aston.sorting.util.Constants.DEFAULT_OUTPUT_FILE_PATH);
 
         } catch (Exception e) {
