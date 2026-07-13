@@ -9,6 +9,7 @@ import ru.aston.sorting.strategy.*;
 
 import java.lang.reflect.Field;
 import java.util.*;
+import java.util.function.Function;
 
 public class MenuService {
 
@@ -19,6 +20,7 @@ public class MenuService {
 
     private Class<?> selectedClass;
     private Comparator<?> selectedComparator;
+    private SortStrategy<Object> selectedStrategy;
     private CustomArrayList<Object> currentCollection;
     private boolean useNumericSorting = false;
     private String selectedNumericField;
@@ -121,6 +123,7 @@ public class MenuService {
         currentCollection = null;
         useNumericSorting = false;
         selectedNumericField = null;
+        selectedStrategy = null;
     }
 
     private void loadData() {
@@ -185,19 +188,19 @@ public class MenuService {
 
         switch (choice) {
             case 1:
-                sorter.setSortStrategy(new BubbleSort<>());
+                selectedStrategy = new BubbleSort<>();
                 System.out.println("Выбрано: Сортировка пузырьком");
                 break;
             case 2:
-                sorter.setSortStrategy(new InsertionSort<>());
+                selectedStrategy = new InsertionSort<>();
                 System.out.println("Выбрано: Сортировка вставками");
                 break;
             case 3:
-                sorter.setSortStrategy(new SelectionSort<>());
+                selectedStrategy = new SelectionSort<>();
                 System.out.println("Выбрано: Сортировка выбором");
                 break;
             case 4:
-                sorter.setSortStrategy(new MergeSort<>());
+                selectedStrategy = new MergeSort<>();
                 System.out.println("Выбрано: Сортировка слиянием");
                 break;
             default:
@@ -261,7 +264,7 @@ public class MenuService {
         }
 
         selectedNumericField = numericFields.get(choice - 1).getFieldName();
-        System.out.println("✓ Выбрано поле: " + selectedNumericField);
+        System.out.println("Выбрано поле: " + selectedNumericField);
 
         useNumericSorting = true;
         System.out.println("Числовая сортировка автоматически включена");
@@ -269,8 +272,8 @@ public class MenuService {
 
     private List<NumericFieldInfo> getNumericFields(Class<?> clazz) {
         List<NumericFieldInfo> numericFields = new ArrayList<>();
-        Field[] fields = clazz.getDeclaredFields();
 
+        Field[] fields = clazz.getDeclaredFields();
         for (Field field : fields) {
             Class<?> type = field.getType();
             if (isNumericType(type)) {
@@ -284,10 +287,14 @@ public class MenuService {
         if (clazz.isRecord()) {
             for (Field field : clazz.getDeclaredFields()) {
                 if (isNumericType(field.getType())) {
-                    numericFields.add(new NumericFieldInfo(
-                            field.getName(),
-                            field.getType().getSimpleName()
-                    ));
+                    boolean exists = numericFields.stream()
+                            .anyMatch(info -> info.getFieldName().equals(field.getName()));
+                    if (!exists) {
+                        numericFields.add(new NumericFieldInfo(
+                                field.getName(),
+                                field.getType().getSimpleName()
+                        ));
+                    }
                 }
             }
         }
@@ -304,6 +311,48 @@ public class MenuService {
                 type == byte.class || type == Byte.class;
     }
 
+    private Function<Object, Integer> createNumericExtractor(String fieldName) {
+        return (obj) -> {
+            try {
+                Field field = findField(obj.getClass(), fieldName);
+                field.setAccessible(true);
+                Object value = field.get(obj);
+
+                if (value instanceof Integer) {
+                    return (Integer) value;
+                } else if (value instanceof Double) {
+                    return ((Double) value).intValue();
+                } else if (value instanceof Long) {
+                    return ((Long) value).intValue();
+                } else if (value instanceof Float) {
+                    return ((Float) value).intValue();
+                } else if (value instanceof Short) {
+                    return ((Short) value).intValue();
+                } else if (value instanceof Byte) {
+                    return ((Byte) value).intValue();
+                } else {
+                    throw new IllegalArgumentException("Поле " + fieldName +
+                            " не является числовым");
+                }
+            } catch (Exception e) {
+                throw new RuntimeException("Ошибка извлечения числа из поля: " + fieldName, e);
+            }
+        };
+    }
+
+    private Field findField(Class<?> clazz, String fieldName) throws NoSuchFieldException {
+        Class<?> currentClass = clazz;
+        while (currentClass != null && currentClass != Object.class) {
+            try {
+                return currentClass.getDeclaredField(fieldName);
+            } catch (NoSuchFieldException e) {
+                currentClass = currentClass.getSuperclass();
+            }
+        }
+        throw new NoSuchFieldException("Поле '" + fieldName +
+                "' Не найдено в классе " + clazz.getSimpleName());
+    }
+
     private void sortAndSave() {
         if (selectedClass == null) {
             System.out.println("Сначала выберите класс (1)");
@@ -315,28 +364,31 @@ public class MenuService {
             return;
         }
 
+        if (selectedStrategy == null) {
+            System.out.println("Сначала выберите стратегию сортировки (3)");
+            return;
+        }
+
         try {
             Object[] array = new Object[currentCollection.size()];
             for (int i = 0; i < currentCollection.size(); i++) {
                 array[i] = currentCollection.get(i);
             }
 
-            Comparator<Object> comparator;
+            SortStrategy<Object> strategyToUse = selectedStrategy;
 
             if (useNumericSorting && selectedNumericField != null) {
                 System.out.println("Используется числовая сортировка по полю: " + selectedNumericField);
-                comparator = new NumericFieldComparatorDecorator<>(
-                        (Comparator<Object>) selectedComparator,
-                        (Class<Object>) selectedClass,
-                        selectedNumericField
-                );
+
+                Function<Object, Integer> numericExtractor = createNumericExtractor(selectedNumericField);
+
+                strategyToUse = new EvenSortAdapter<>(selectedStrategy, numericExtractor);
             } else {
                 System.out.println("Используется стандартная сортировка");
-                comparator = (Comparator<Object>) selectedComparator;
             }
 
-            System.out.println("Сортировка...");
-            sorter.sort(array, comparator);
+            System.out.println("Выполнение сортировки...");
+            strategyToUse.sort(array, (Comparator<Object>) selectedComparator);
 
             currentCollection = new CustomArrayList<>();
             for (Object obj : array) {
@@ -356,6 +408,7 @@ public class MenuService {
 
         } catch (Exception e) {
             System.out.println("Ошибка сортировки/сохранения: " + e.getMessage());
+            e.printStackTrace();
         }
     }
 
@@ -365,9 +418,7 @@ public class MenuService {
             return;
         }
 
-        System.out.println("\n" + "=".repeat(50));
         System.out.println("КОЛЛЕКЦИЯ (" + currentCollection.size() + " объектов)");
-        System.out.println("=".repeat(50));
 
         for (int i = 0; i < currentCollection.size(); i++) {
             System.out.println((i + 1) + ". " + currentCollection.get(i));
@@ -387,6 +438,29 @@ public class MenuService {
             } catch (NumberFormatException e) {
                 System.out.println("Введите правильный номер.");
             }
+        }
+    }
+
+    private static class NumericFieldInfo {
+        private final String fieldName;
+        private final String fieldType;
+
+        public NumericFieldInfo(String fieldName, String fieldType) {
+            this.fieldName = fieldName;
+            this.fieldType = fieldType;
+        }
+
+        public String getFieldName() {
+            return fieldName;
+        }
+
+        public String getFieldType() {
+            return fieldType;
+        }
+
+        @Override
+        public String toString() {
+            return fieldName + " (" + fieldType + ")";
         }
     }
 }

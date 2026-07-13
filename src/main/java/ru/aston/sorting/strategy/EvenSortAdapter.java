@@ -15,18 +15,25 @@ public class EvenSortAdapter<T> implements SortStrategy<T> {
 
     @Override
     public void sort(T[] array, Comparator<? super T> comparator) {
-        T[] tempEvenArray = array.clone();
+        if (array == null || array.length < 2) {
+            return;
+        }
+
+        T[] evenElements = (T[]) new Object[array.length];
         int evenCount = 0;
+
         for (T item : array) {
             if (numericValueExtractor.apply(item) % 2 == 0) {
-                tempEvenArray[evenCount] = item;
+                evenElements[evenCount] = item;
                 evenCount++;
             }
         }
 
         if (evenCount > 1) {
-            T[] realEvenArray = Arrays.copyOf(tempEvenArray, evenCount);
+            T[] realEvenArray = Arrays.copyOf(evenElements, evenCount);
+
             sortStrategy.sort(realEvenArray, comparator);
+
             int index = 0;
             for (int i = 0; i < array.length; i++) {
                 if (numericValueExtractor.apply(array[i]) % 2 == 0) {

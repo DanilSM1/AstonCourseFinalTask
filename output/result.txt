@@ -1,0 +1,72 @@
+
+------------------------------
+Отсортирована Car коллекция
+------------------------------
+Car[power=239, model=Mercedes, year=2017]
+Car[power=353, model=Audi, year=2022]
+Car[power=418, model=Mercedes, year=2005]
+
+------------------------------
+Отсортирована Car коллекция
+------------------------------
+Car[power=111, model=Mercedes, year=2003]
+Car[power=260, model=Mercedes, year=2006]
+Car[power=325, model=BMW, year=2020]
+Car[power=346, model=BMW, year=2019]
+Car[power=416, model=Ford, year=2021]
+
+------------------------------
+Отсортирована Car коллекция
+------------------------------
+Car[power=96, model=Ford, year=2019]
+Car[power=107, model=Ford, year=2017]
+Car[power=163, model=Ford, year=2002]
+Car[power=180, model=Volkswagen, year=2002]
+Car[power=243, model=Volkswagen, year=2000]
+Car[power=248, model=Mercedes, year=2005]
+Car[power=255, model=Ford, year=2023]
+Car[power=373, model=Audi, year=2008]
+Car[power=398, model=Audi, year=2019]
+Car[power=475, model=Ford, year=2021]
+
+------------------------------
+Отсортирована Car коллекция
+------------------------------
+Car[power=75, model=Ford, year=2011]
+Car[power=128, model=Mercedes, year=2024]
+Car[power=141, model=Ford, year=2008]
+Car[power=287, model=BMW, year=2003]
+Car[power=293, model=Ford, year=2002]
+Car[power=380, model=BMW, year=2001]
+
+------------------------------
+Отсортирована Bus коллекция (числовая сортировка по полю: mileage)
+------------------------------
+Bus[number=A178, model=MAN, mileage=77818]
+Bus[number=A180, model=MAN, mileage=62190]
+Bus[number=A165, model=Ikarus, mileage=92901]
+Bus[number=A793, model=Mercedes, mileage=70063]
+Bus[number=A598, model=Scania, mileage=80623]
+Bus[number=A112, model=Volvo, mileage=134683]
+Bus[number=A318, model=Scania, mileage=21002]
+
+------------------------------
+Отсортирована Car коллекция
+------------------------------
+Car[power=50, model=daihatsu, year=2010]
+Car[power=60, model=haval, year=2020]
+Car[power=90, model=audi, year=2011]
+Car[power=100, model=Datsun, year=2016]
+Car[power=200, model=toyota, year=2015]
+
+------------------------------
+Отсортирована Car коллекция
+------------------------------
+Car[power=90, model=Volkswagen Golf, year=2017]
+Car[power=120, model=Audi A4, year=2018]
+Car[power=135, model=Honda Accord, year=2019]
+Car[power=150, model=Toyota Camry, year=2020]
+Car[power=180, model=BMW 3 Series, year=2022]
+Car[power=200, model=Mercedes C-Class, year=2021]
+Car[power=250, model=Tesla Model 3, year=2023]
+Car[power=300, model=Porsche 911, year=2022]

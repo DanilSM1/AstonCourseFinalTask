@@ -1,0 +1,42 @@
+[
+  {
+    "power": 150,
+    "model": "Toyota Camry",
+    "year": 2020
+  },
+  {
+    "power": 180,
+    "model": "BMW 3 Series",
+    "year": 2022
+  },
+  {
+    "power": 120,
+    "model": "Audi A4",
+    "year": 2018
+  },
+  {
+    "power": 200,
+    "model": "Mercedes C-Class",
+    "year": 2021
+  },
+  {
+    "power": 135,
+    "model": "Honda Accord",
+    "year": 2019
+  },
+  {
+    "power": 250,
+    "model": "Tesla Model 3",
+    "year": 2023
+  },
+  {
+    "power": 90,
+    "model": "Volkswagen Golf",
+    "year": 2017
+  },
+  {
+    "power": 300,
+    "model": "Porsche 911",
+    "year": 2022
+  }
+]

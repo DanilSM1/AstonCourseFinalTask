@@ -147,7 +147,7 @@ public class DataInputService {
         return result;
     }
 
-    private <T> T generateRandomObject(Class<T> clazz) {
+    <T> T generateRandomObject(Class<T> clazz) {
         if (clazz == AppUser.class) {
             return (T) AppUser.builder()
                     .name("User" + random.nextInt(1000))
@@ -280,7 +280,7 @@ public class DataInputService {
         throw new IllegalArgumentException("Неподерживаемый класс: " + clazz);
     }
 
-    private <T> void validateObject(T obj) {
+    <T> void validateObject(T obj) {
         if (obj instanceof AppUser) {
             new AppUserValidator().validate((AppUser) obj);
         } else if (obj instanceof Barrel) {
